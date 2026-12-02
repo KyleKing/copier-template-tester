@@ -4,20 +4,26 @@ requires = ["uv_build>=0.9.26,<2.0"]
 
 [dependency-groups]
 dev = [
-  "calcipy[recommended]>=6.0.1",
   "pytest-shell-utilities>=1.9.7",
   "types-pyyaml>=6.0.12.20240917",
   "types-setuptools>=75.5.0.20241116",
 ]
+# Template-owned: `copier update` rewrites this group.
+# Add project dependencies to `dev` above or to `[project].dependencies`.
+# Keep these comments so project edits above merge cleanly.
+template = [
+  "calcipy[recommended]>=6.0.1",
+  "corallium>=2.2.0",
+  "pyright>=1.1.414",
+]
 
 [project]
 authors = [
-  {email = "dev.act.kyle@gmail.com", name = "Kyle King"},
+  { email = "dev.act.kyle@gmail.com", name = "Kyle King" },
 ]
 classifiers = [
   "Development Status :: 1 - Planning",
   "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -33,7 +39,7 @@ license = "MIT"
 maintainers = []
 name = "copier_template_tester"
 readme = "docs/README.md"
-requires-python = ">=3.10.11"
+requires-python = ">=3.11.5"
 version = "3.0.0"
 
 [project.scripts]
@@ -59,7 +65,7 @@ files = ["copier_template_tester", "tests"]
 no_implicit_reexport = true
 plugins = [
 ]
-python_version = "3.10"
+python_version = "3.11"
 show_column_numbers = true
 show_error_codes = true
 strict_equality = true
@@ -71,13 +77,14 @@ warn_unused_ignores = true
 
 [tool.pyright]
 include = ["copier_template_tester", "tests"]
-pythonVersion = "3.10"
+pythonVersion = "3.11"
 
 [tool.ruff]
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
-target-version = 'py310'
+required-version = ">=0.17.6,<0.18.0"
+target-version = 'py311'
 
 [tool.ruff.format]
 quote-style = 'single'
@@ -147,7 +154,7 @@ known-first-party = ['copier_template_tester']
   'assert', # Use of `assert` detected
   'import-private-name', # Private name import `_<>` from external module
   'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
-  'missing-return-type-undocumented-public-function', # Missing return type annotation for public function
+  'missing-return-type-public-function', # Missing return type annotation for public function
   'missing-type-function-argument', # Missing type annotation for function argument
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
   'too-many-positional-arguments', # Too many positional arguments (6/5)
@@ -171,7 +178,7 @@ include = ["tests/data/**"]
 unresolved-import = "ignore"
 
 [tool.uv]
-default-groups = ["dev"]
+default-groups = ["dev", "template"]
 required-version = ">=0.9.0"
 
 [tool.uv.build-backend]
