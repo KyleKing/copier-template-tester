@@ -33,5 +33,5 @@ runs:
       shell: bash
 
     - name: Install Project and Minimum Subset of Dependencies
-      run: uv sync --all-extras
+      run: uv sync --all-extras --managed-python
       shell: bash
