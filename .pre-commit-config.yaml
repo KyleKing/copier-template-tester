@@ -77,13 +77,22 @@ repos:
     rev: v0.26.0
     hooks:
       - id: toml-sort-fix
-        exclude: uv\.lock
+        exclude: uv\.lock|zensical\.toml
         stages: ["pre-commit"]
-  - repo: https://github.com/KyleKing/calcipy
-    rev: 6.0.0b3
+  - repo: local
     hooks:
       - id: copier-forbidden-files
+        entry: |
+          Found copier update rejection files; review them and remove them
+          (https://copier.readthedocs.io/en/stable/updating/)
+        files: \.rej$
+        language: fail
+        name: Copier Forbidden Files
       - id: lint-fix
+        description: "Run ruff and apply fixes"
+        entry: uv run calcipy-lint lint.fix
+        language: system
+        name: Lint-Fix
+        require_serial: true
         stages: ["pre-commit"]
-      - id: tags
-        stages: ["pre-push"]
+        types: [python]

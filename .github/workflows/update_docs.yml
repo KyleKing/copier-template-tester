@@ -7,32 +7,42 @@ name: Update Docs
     paths:
       - .github/workflows/update_docs.yml
       - docs/**
-      - mkdocs.yml
+      - zensical.toml
   workflow_dispatch: null # For manual runs
 
 # Docs: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#permissions
 permissions:
-  # Repository contents, commits, branches, downloads, releases, and merges.
-  contents: write
+  contents: read
+  id-token: write
+  pages: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   docs:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     strategy:
       matrix:
         python-version: ["3.11"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # For git-revision-date-localized-plugin
+          fetch-depth: 0 # For the git revision dates
       - uses: ./.github/actions/setup
         with:
           python-version: ${{ matrix.python-version }}
-
-        # https://github.com/mkdocs/mkdocs/discussions/2369#discussioncomment-625475
-      - name: Configure git user
-        run: |-
-          git config user.name 'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-      - name: Build and deploy documentation
-        run: uv run calcipy-docs cl.write doc.build doc.deploy
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Collect code tags
+        run: ./run tags
+      - name: Build documentation
+        run: uv run calcipy-docs cl.write doc.build
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: releases/site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment

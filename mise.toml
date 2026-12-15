@@ -1,5 +1,4 @@
 [env]
-DISABLE_MKDOCS_2_WARNING = "true"
 _.python.venv = { path = ".venv" }
 
 [tasks.test]

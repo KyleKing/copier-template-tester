@@ -1,0 +1,57 @@
+[project]
+site_name = "copier_template_tester"
+site_author = "Kyle King"
+site_description = "copier_template_tester project documentation"
+site_url = "https://copier-template-tester.kyleking.me"
+repo_name = "kyleking/copier-template-tester"
+repo_url = "https://github.com/kyleking/copier-template-tester"
+edit_uri = "edit/main/docs"
+docs_dir = "docs"
+site_dir = "releases/site"
+watch = ["copier_template_tester"]
+extra_css = ["_styles/mkdocstrings.css"]
+extra_javascript = [
+  "https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js",
+  "_javascript/tables.js",
+]
+
+[project.theme]
+features = ["navigation.indexes", "toc.autohide"]
+
+[project.theme.palette]
+scheme = "default"
+accent = "green"
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[project.plugins.api-autonav]
+modules = ["copier_template_tester"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_section_style = "spacy"
+line_length = 120
+separate_signature = true
+show_category_heading = true
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+extra = {}
+fenced_code = {}
+footnotes = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.linenums = true
+pymdownx.highlight.linenums_style = "pymdownx-inline"
+pymdownx.superfences = {}
+pymdownx.tabbed = {}
+pymdownx.tasklist.clickable_checkbox = true
+pymdownx.tasklist.custom_checkbox = true
+smarty = {}
+tables = {}
+toc.permalink = "⚓︎"
+toc.toc_depth = 5
