@@ -175,7 +175,7 @@ trailing_comma_inline_array = true
 include = ["tests/data/**"]
 
 [tool.ty.overrides.rules]
-unresolved-import = "ignore"
+import-not-found = "ignore"
 
 [tool.uv]
 default-groups = ["dev", "template"]
