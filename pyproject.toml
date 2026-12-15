@@ -40,7 +40,7 @@ maintainers = []
 name = "copier_template_tester"
 readme = "docs/README.md"
 requires-python = ">=3.11.5"
-version = "3.0.0"
+version = "3.0.1"
 
 [project.scripts]
 ctt = "copier_template_tester.main:run_cli"
@@ -53,7 +53,7 @@ ctt = "copier_template_tester.main:run_cli"
 
 [tool.commitizen]
 pre_bump_hooks = ["uv lock"]
-version = "3.0.0"
+version = "3.0.1"
 version_files = ["copier_template_tester/__init__.py:^__version", "pyproject.toml:^version"]
 
 [tool.mypy]
