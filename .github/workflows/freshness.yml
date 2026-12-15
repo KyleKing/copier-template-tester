@@ -3,7 +3,7 @@ name: Freshness
 
 "on":
   schedule:
-    - cron: "0 9 * * 1"
+    - cron: "0 9 1 * *"
   workflow_dispatch: {}
 
 permissions:
@@ -25,9 +25,9 @@ jobs:
       # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
-      - uses: kyleking/doneram@835bf9faec56ff996f9dc01988aa90c1891a8bbf # v3.2.2
+      - uses: kyleking/doneram@1ee1e46fdba806776d4d5eb5ecd187f7ccdf6f4b # v3.2.3
         with:
-          version: v3.2.2
+          version: v3.2.3
 
       - id: check
         env:
@@ -51,6 +51,5 @@ jobs:
           token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
           branch: chore/doneram-updates
           draft: true
-          delete-branch: true
           title: ${{ steps.check.outputs.title }}
           body: ${{ steps.check.outputs.body }}
