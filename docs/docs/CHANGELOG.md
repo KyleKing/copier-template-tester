@@ -1,4 +1,10 @@
-## Unreleased
+## 3.0.1 (2026-12-14)
+
+### Fix
+
+- **types**: use ty's renamed import-not-found rule
+- **deps**: raise locked packages past open Dependabot advisories and bump doneram to v3.2.2
+- **deps**: bump gitpython to 3.1.61
 
 ## 3.0.0 (2026-07-27)
 
