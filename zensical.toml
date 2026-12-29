@@ -11,7 +11,7 @@ site_dir = "releases/site"
 watch = ["copier_template_tester"]
 extra_css = ["_styles/mkdocstrings.css"]
 extra_javascript = [
-  "https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.9.0/tablesort.min.js",
   "_javascript/tables.js",
 ]
 
