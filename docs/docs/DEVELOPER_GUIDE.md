@@ -34,10 +34,17 @@ uv sync --all-extras
 
 A pushed tag triggers a GitHub Actions publish to PyPI through Trusted Publishing.
 
+The maintainer works trunk-based on `main` and releases from a local checkout, so a push alone publishes nothing. Contributors other than the maintainer fork the repository and open a pull request.
+
 ```sh
-./run release              # bump the version, tag, and push (the tag triggers the publish)
+./run release              # bump the version, tag, and write the changelog
 ./run release --suffix=rc  # For pre-releases
+
+git commit -am "docs: update changelog"
+git push --follow-tags     # publishes, because the tag triggers the workflow
 ```
+
+`./run release` never pushes. The changelog has to follow the tag to cover it, so it is left uncommitted for you to review.
 
 ### Initial Setup
 

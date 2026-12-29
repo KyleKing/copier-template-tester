@@ -24,7 +24,10 @@ jobs:
           persist-credentials: false
 
       # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+
+      # The lock upgrade and the validate command in .doneram.pkl both run uv.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - uses: kyleking/doneram@0be6415de5a3d8434098e6c1d1c7784c77a9f2ec # v3.2.4
         with:
@@ -57,7 +60,10 @@ jobs:
           persist-credentials: false
 
       # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+
+      # The lock upgrade and the validate command in .doneram.pkl both run uv.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - uses: kyleking/doneram@0be6415de5a3d8434098e6c1d1c7784c77a9f2ec # v3.2.4
         with:
@@ -79,12 +85,12 @@ jobs:
       # the PR and any workflow-file patch fails the push loudly.
       - id: app-token
         if: env.HAS_APP == 'true' && steps.check.outputs.has_upgrades == 'true'
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ secrets.DONERAM_APP_CLIENT_ID }}
           private-key: ${{ secrets.DONERAM_APP_PRIVATE_KEY }}
 
-      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         if: steps.check.outputs.has_upgrades == 'true'
         with:
           token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}

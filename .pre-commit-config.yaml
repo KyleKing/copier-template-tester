@@ -42,7 +42,7 @@ repos:
       - id: trailing-whitespace
         exclude: __snapshots__/.*\.ambr
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.1
+    rev: v4.21.1
     hooks:
       - id: commitizen
   - repo: https://github.com/executablebooks/mdformat
@@ -56,7 +56,7 @@ repos:
         exclude: _.+\.md|CHANGELOG\.md|CODE_TAG_SUMMARY\.md
         stages: ["pre-commit"]
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         args: [--severity=warning]
@@ -96,3 +96,10 @@ repos:
         require_serial: true
         stages: ["pre-commit"]
         types: [python]
+      - id: owner-main-only
+        always_run: true
+        entry: sh scripts/owner-main-only.sh
+        language: system
+        name: Owner Main Only
+        pass_filenames: false
+        stages: ["pre-commit"]

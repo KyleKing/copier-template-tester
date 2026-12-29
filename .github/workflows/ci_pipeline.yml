@@ -6,6 +6,8 @@ name: CI Pipeline
     branches: [main]
   pull_request:
     paths:
+      - .calcipy.json
+      - .github/actions/**
       - .github/workflows/ci_pipeline.yml
       - copier_template_tester/**
       - tests/**
@@ -38,8 +40,17 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        # Breakage shows up at the oldest or newest Python. The arm64 macOS pool is
+        # short of runners, and GitHub cancels jobs that wait 15 minutes for one
+        include:
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.15"
+          - os: macos-15-intel
+            python-version: "3.15"
+          - os: windows-latest
+            python-version: "3.11"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
