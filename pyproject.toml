@@ -5,7 +5,7 @@ requires = ["uv_build>=0.9.26,<2.0"]
 [dependency-groups]
 dev = [
   "pytest-shell-utilities>=1.9.7",
-  "types-pyyaml>=6.0.12.20261229",
+  "types-pyyaml>=6.0.12.20261230",
   "types-setuptools>=84.2.0.20261229",
 ]
 # Template-owned: `copier update` rewrites this group.
